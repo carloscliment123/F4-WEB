@@ -1,0 +1,10 @@
+services:
+  web:
+    image: nginx:1.28-alpine
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./sites:/srv/sites:ro
+      - ./certs:/etc/nginx/certs:ro
