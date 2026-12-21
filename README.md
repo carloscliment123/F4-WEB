@@ -44,7 +44,18 @@ $ curl --resolve www.nexa.test:8080:127.0.0.1 -sI http://www.nexa.test:8080/ -> 
 
 **¿Por qué comparten IP y puerto?** Porque Nginx elige el sitio virtual por el nombre que el cliente envía en la cabecera `Host`, no por la IP ni el puerto. Los dos nombres apuntan a 127.0.0.1:8080 y Nginx compara `Host` con cada `server_name` para decidir qué bloque `server` atiende la petición.
 
-**`nslookup`:** `nslookup example.com` devuelve las IP públicas del dominio porque existe en el DNS público. `nslookup www.nexa.test` falla (NXDOMAIN) porque `.test` es un TLD reservado para pruebas sin resolución pública. Tampoco consulta el archivo hosts, por eso no es una prueba fiable de la resolución local.
+**`nslookup`:** `nslookup example.com` devuelve las IP públicas del dominio porque existe en el DNS público. `nslookup www.nexa.test` falla (NXDOMAIN) porque `.test` es un TLD reservado para pruebas sin resolución pública. Tampoco consulta el archivo hosts, por eso no es una prueba fiable de la resolución local
+
+```
+$ nslookup example.com
+Non-authoritative answer:
+Name: example.com   Address: 172.66.147.243
+Name: example.com   Address: 104.20.23.154
+(y dos direcciones IPv6)
+
+$ nslookup www.nexa.test
+** server can't find www.nexa.test: NXDOMAIN
+```
 
 **Diferencias:**
 - **DNS:** sistema distribuido que traduce nombres a IP consultando servidores.
