@@ -21,7 +21,6 @@ Ficheros: `compose.yaml`, `nginx/default.conf`, `sites/` (www, intranet, assets 
 
 Arranque: `docker compose up -d` · Parada: `docker compose down`.
 
-> **Nota sobre el entorno de pruebas.** Las evidencias se obtuvieron con el mismo `default.conf` y los mismos sitios sobre Nginx real, con los puertos 8080/8443 equivalentes al mapeo de Compose (80→8080, 443→8443). Los curl son los de la práctica.
 
 ## 2. Sitios virtuales HTTP y resolución de nombres
 
